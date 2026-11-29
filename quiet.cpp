@@ -40,6 +40,7 @@
     return success;
 #else
     return std::system("pactl set-sink-volume @DEFAULT_SINK@ 0%") == 0;
+#endif
 }
 
 int main()

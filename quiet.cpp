@@ -1,4 +1,7 @@
-#include <windows.h>
+#ifdef _WIN32
+    #include <windows.h>
+#else
+    #include <unistd.h>
 #include <mmdeviceapi.h>
 #include <endpointvolume.h>
 #include <iostream>

@@ -6,7 +6,10 @@
     #include <mmdeviceapi.h>
 #else
     #include <pulse/pulseaudio.h>
-#include <endpointvolume.h>
+#ifdef _WIN32
+    #include <endpointvolume.h>
+#else
+    #include <pipewire/pipewire.h>
 #include <iostream>
 #include <string>
 

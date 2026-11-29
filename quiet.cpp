@@ -10,11 +10,9 @@
 #endif
 #include <iostream>
 #include <string>
-#ifdef _WIN32
     static bool SetMasterVolumeToZero()
-#else
-    return std::system("pactl set-sink-volume @DEFAULT_SINK@ 0%") == 0;
 {
+#ifdef _WIN32
     HRESULT hr = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     if (FAILED(hr))
         return false;
@@ -40,6 +38,8 @@
     if (enumerator) enumerator->Release();
     CoUninitialize();
     return success;
+#else
+    return std::system("pactl set-sink-volume @DEFAULT_SINK@ 0%") == 0;
 }
 
 int main()

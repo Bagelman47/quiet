@@ -2,6 +2,7 @@
     #include <windows.h>
     #include <mmdeviceapi.h>
     #include <endpointvolume.h>
+    #pragma comment(lib, "ole32.lib")
 #else
     #include <unistd.h>
     #include <pulse/pulseaudio.h>
@@ -9,10 +10,10 @@
 #endif
 #include <iostream>
 #include <string>
-
-#pragma comment(lib, "ole32.lib")
-
-static bool SetMasterVolumeToZero()
+#ifdef _WIN32
+    static bool SetMasterVolumeToZero()
+#else
+    return std::system("pactl set-sink-volume @DEFAULT_SINK@ 0%") == 0;
 {
     HRESULT hr = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     if (FAILED(hr))

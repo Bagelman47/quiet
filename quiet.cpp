@@ -2,7 +2,7 @@
     #include <windows.h>
 #else
     #include <unistd.h>
-#include <pulse/pulseaudio>
+#include <pulse/pulseaudio.h>
 #include <mmdeviceapi.h>
 #include <endpointvolume.h>
 #include <iostream>

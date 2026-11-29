@@ -2,8 +2,10 @@
     #include <windows.h>
 #else
     #include <unistd.h>
-#include <pulse/pulseaudio.h>
-#include <mmdeviceapi.h>
+#ifdef _WIN32
+    #include <mmdeviceapi.h>
+#else
+    #include <pulse/pulseaudio.h>
 #include <endpointvolume.h>
 #include <iostream>
 #include <string>

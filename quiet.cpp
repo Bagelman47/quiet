@@ -1,15 +1,12 @@
 #ifdef _WIN32
     #include <windows.h>
-#else
-    #include <unistd.h>
-#ifdef _WIN32
     #include <mmdeviceapi.h>
-#else
-    #include <pulse/pulseaudio.h>
-#ifdef _WIN32
     #include <endpointvolume.h>
 #else
+    #include <unistd.h>
+    #include <pulse/pulseaudio.h>
     #include <pipewire/pipewire.h>
+#endif
 #include <iostream>
 #include <string>
 
